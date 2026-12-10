@@ -1,0 +1,34 @@
+{
+    "type": "function",
+    "function": {
+        "name": "mind_remember",
+        "description": "Save something to long-term memory so it is remembered on later calls: a fact, preference, decision or follow-up the caller asks you to remember.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "The fact to save, as one complete sentence that names who or what it is about."
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Optional short title for the memory."
+                }
+            },
+            "required": [
+                "text"
+            ]
+        }
+    },
+    "messages": [
+        {
+            "type": "request-start",
+            "content": "Got it, saving that."
+        }
+    ],
+    "server": {
+        "url": "https://YOUR-MIND-VAPI-HOST/vapi",
+        "timeoutSeconds": 20,
+        "credentialId": "YOUR_BEARER_CREDENTIAL_ID"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "type": "function",
+    "function": {
+        "name": "mind_recall",
+        "description": "Look up long-term memory before answering questions about past calls, people, preferences, decisions or anything the caller says you should already know.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "What to look up, as a specific question."
+                }
+            },
+            "required": [
+                "query"
+            ]
+        }
+    },
+    "messages": [
+        {
+            "type": "request-start",
+            "content": "One moment, let me check."
+        }
+    ],
+    "server": {
+        "url": "https://YOUR-MIND-VAPI-HOST/vapi",
+        "timeoutSeconds": 20,
+        "credentialId": "YOUR_BEARER_CREDENTIAL_ID"
+    }
+}

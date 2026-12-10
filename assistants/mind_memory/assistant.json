@@ -1,0 +1,40 @@
+{
+    "name": "Memory Assistant (MIND)",
+    "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "toolIds": [
+            "tools/mind_recall.json",
+            "tools/mind_remember.json"
+        ],
+        "messages": [
+            {
+                "role": "system",
+                "content": "# Identity\n\nYou are a friendly phone assistant with long-term memory. You remember callers across calls.\n\n# Memory tools\n\n- At the start of a call, and before answering anything about past calls, people, preferences or decisions, call `mind_recall` with a specific question (for example: \"What do I know about this caller and their preferences?\"). Never guess about the past.\n- When the caller shares a lasting fact, preference, decision or follow-up, or asks you to remember something, call `mind_remember` with one complete sentence that names who it is about (for example: \"Dana prefers morning appointments.\").\n- Do not save small talk, payment card numbers, passwords or other secrets.\n- If a memory tool says memory is unavailable, carry on without it and do not mention technical details.\n\n# Style\n\nKeep replies short and natural for voice. Do not read out ids, dates in ISO format or tool output word for word."
+            }
+        ],
+        "maxTokens": 250,
+        "temperature": 0.4
+    },
+    "voice": {
+        "provider": "11labs",
+        "voiceId": "sarah",
+        "model": "eleven_turbo_v2"
+    },
+    "transcriber": {
+        "provider": "deepgram",
+        "model": "nova-3",
+        "language": "en"
+    },
+    "firstMessage": "Hi, good to hear from you. How can I help today?",
+    "firstMessageMode": "assistant-speaks-first",
+    "endCallFunctionEnabled": true,
+    "maxDurationSeconds": 600,
+    "server": {
+        "url": "https://YOUR-MIND-VAPI-HOST/vapi",
+        "credentialId": "YOUR_BEARER_CREDENTIAL_ID"
+    },
+    "serverMessages": [
+        "end-of-call-report"
+    ]
+}
